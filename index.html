@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mai Danet | Web Developer</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-teal-500 flex items-center justify-center text-white font-display font-bold text-base shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        MD.
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+            Mai Danet<span class="text-brand-600 dark:text-brand-400">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">About</a>
+                    <a href="#projects" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">Projects</a>
+                    <a href="#experience" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">Experience</a>
+                    <a href="#education" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">Education</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">Skills</a>
+                    <a href="#references" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">References</a>
+                    <a href="#contact" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">Contact</a>
+                </nav>
+
+                <!-- Actions: Resume Button, Theme Toggle, Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition shadow-sm">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>CV / Resume</span>
+          </button>
+
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-1">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+            <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+            <a href="#references" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">References</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+            <div class="pt-2">
+                <button onclick="openResumeModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>View Printable Resume</span>
+        </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-grid-pattern pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/70 dark:border-slate-800/70">
+        <!-- Decorative Soft Floating Glows -->
+        <div class="animate-float-slow absolute -top-24 -right-24 w-96 h-96 bg-sky-400/15 dark:bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="animate-float-reverse absolute -bottom-24 -left-24 w-80 h-80 bg-blue-400/15 dark:bg-blue-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Intro Content -->
+                <div class="hero-stagger lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/80 border border-brand-200/80 dark:border-brand-800/80 text-brand-700 dark:text-brand-300 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Open to Internships &amp; Junior Developer Opportunities
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400">
+                            Hello, I am
+                        </p>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            Danet
+                        </h1>
+                        <h2 class="text-xl sm:text-2xl font-semibold text-shimmer-blue">
+                            Web Developer
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Building ideas into functional web experiences through code, creativity, and continuous learning. </p>
+
+                    <!-- Location & Quick Info Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              Choum Chao, Phnom Penh, Cambodia
+            </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+              ISTAD (Year 2 IT) 
+            </span>
+                    </div>
+
+                    <!-- Hero CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+                            <span>View Projects</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-xs transition-all hover:-translate-y-0.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                            <span>Contact Me</span>
+                        </a>
+                        <button onclick="openResumeModal()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Resume Summary</span>
+            </button>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card / Portrait Container -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="hero-card-float relative w-full max-w-sm">
+                        <!-- Decorative Card Backdrop -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-600 to-teal-400 rounded-3xl rotate-3 opacity-20 dark:opacity-30 blur-sm"></div>
+
+                        <div class="blue-glow-card relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                            <!-- Avatar Container with Portrait & Optional Upload Preview -->
+                            <div class="relative mx-auto w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden bg-gradient-to-br from-brand-600 via-indigo-600 to-teal-500 p-1 shadow-lg group">
+                                <div id="avatar-fallback" class="hidden w-full h-full rounded-xl bg-slate-900/95 flex flex-col items-center justify-center text-white relative overflow-hidden">
+                                    <!-- Geometric rings -->
+                                    <div class="absolute w-36 h-36 rounded-full border border-white/10"></div>
+                                    <div class="absolute w-24 h-24 rounded-full border border-brand-400/20"></div>
+                                    <span class="font-display text-5xl font-extrabold tracking-wider bg-gradient-to-br from-white via-brand-100 to-teal-200 bg-clip-text text-transparent">
+                    MD
+                  </span>
+                                    <span class="text-[11px] uppercase tracking-widest text-slate-400 mt-1">Mai Danet</span>
+                                </div>
+                                <img id="avatar-preview-img" src="profile.jpg" alt="Mai Danet Portrait" class="w-full h-full object-cover rounded-xl" />
+
+                                <!-- Subtle Photo Upload Trigger -->
+                                <label for="portrait-upload" title="Upload Portrait Photo" class="absolute bottom-2.5 right-2.5 p-2 rounded-xl bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 shadow-md cursor-pointer hover:scale-105 transition opacity-90 hover:opacity-100">
+                  <i data-lucide="camera" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                  <input id="portrait-upload" type="file" accept="image/*" class="hidden" />
+                </label>
+                            </div>
+
+                            <div class="text-center mt-5 space-y-1">
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Mai Danet</h3>
+                                <p class="text-xs font-medium text-brand-600 dark:text-brand-400">Software Engineering &amp; Web Development</p>
+                            </div>
+
+                            <!-- Quick Highlights Grid -->
+                            <div class="grid grid-cols-3 gap-2.5 mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
+                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                                    <div class="font-display font-bold text-base text-slate-900 dark:text-white">Grade A</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">BacII National</div>
+                                </div>
+                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                                    <div class="font-display font-bold text-base text-slate-900 dark:text-white">2+ Web</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Projects Built</div>
+                                </div>
+                                <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                                    <div class="font-display font-bold text-base text-slate-900 dark:text-white">4 Langs</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Multilingual</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">About Me</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+                        Driven by curiosity, teamwork, and continuous growth.
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Balancing academic excellence in Information Technology with hands-on web development, campus leadership, and creative media.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                            I am a motivated and responsible university student seeking an opportunity to gain work experience and develop new skills. I have good problem-solving, teamwork, and communication skills, along with strong responsibility and time management.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                            I am willing to learn, adapt to new environments, and work hard to contribute positively to the team while balancing my studies and work responsibilities.
+                        </p>
+
+                        <!-- Core Strengths Pills -->
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                                <span>Problem Solving</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl">
+                                <i data-lucide="users" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                <span>Teamwork</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl">
+                                <i data-lucide="mic" class="w-4 h-4 text-teal-500 shrink-0"></i>
+                                <span>Communication</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl">
+                                <i data-lucide="clock" class="w-4 h-4 text-rose-500 shrink-0"></i>
+                                <span>Time Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase Section -->
+    <section id="projects" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Portfolio Work</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                        Featured Projects &amp; Creative Work
+                    </h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="inline-flex flex-wrap gap-2 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">
+            All Work
+          </button>
+                    <button onclick="filterProjects('web')" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Web Dev
+          </button>
+                    <button onclick="filterProjects('media')" data-filter="media" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Design &amp; Media
+          </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1: Lumière Perfume -->
+                <article data-category="web" class="project-card blue-glow-card group bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Visual Banner Preview -->
+                    <div class="h-48 bg-gradient-to-br from-rose-100 via-amber-50 to-stone-100 dark:from-rose-950/60 dark:via-slate-900 dark:to-amber-950/40 p-5 flex flex-col justify-between relative overflow-hidden border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-slate-800/90 text-rose-700 dark:text-rose-300 shadow-xs">
+                Web Development
+              </span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">2025 – 2026</span>
+                        </div>
+                        <!-- Mini UI Mockup Illustration -->
+                        <div class="my-auto mx-auto w-4/5 bg-white/95 dark:bg-slate-800/95 rounded-2xl p-3.5 shadow-md border border-rose-200/50 dark:border-slate-700 group-hover:scale-105 transition-transform">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-display font-bold text-xs tracking-widest uppercase text-rose-900 dark:text-rose-200">LUMIÈRE</span>
+                                <div class="flex gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <div class="h-10 rounded-lg bg-rose-50 dark:bg-slate-700 flex items-center justify-center text-[10px] font-medium text-rose-700 dark:text-rose-200">Eau de Rose</div>
+                                <div class="h-10 rounded-lg bg-amber-50 dark:bg-slate-700 flex items-center justify-center text-[10px] font-medium text-amber-700 dark:text-amber-200">Noir Oud</div>
+                                <div class="h-10 rounded-lg bg-stone-100 dark:bg-slate-700 flex items-center justify-center text-[10px] font-medium text-stone-700 dark:text-stone-200">Cart (2)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-2.5">
+                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                Lumière Perfume
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Built a responsive perfume e-commerce shopping website as a university project, focusing on clean product presentation, intuitive navigation, and engaging user experience.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">UI/UX</span>
+                            </div>
+
+                            <button onclick="openProjectModal('lumiere')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <span>View Details &amp; UI Preview</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: The Spoiler House Cinema -->
+                <article data-category="web" class="project-card blue-glow-card group bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Visual Banner Preview -->
+                    <div class="h-48 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-5 flex flex-col justify-between relative overflow-hidden border-b border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                Web Development
+              </span>
+                            <span class="text-xs font-medium text-slate-400">2025 – 2026</span>
+                        </div>
+                        <!-- Mini Cinema UI Mockup Illustration -->
+                        <div class="my-auto mx-auto w-4/5 bg-slate-800/90 rounded-2xl p-3.5 shadow-md border border-slate-700 group-hover:scale-105 transition-transform text-white">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-display font-bold text-xs text-amber-400">THE SPOILER HOUSE</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-brand-600 text-white">Book Seat</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-gradient-to-r from-transparent via-indigo-400 to-transparent mb-2.5 opacity-80"></div>
+                            <div class="flex justify-center gap-1.5">
+                                <span class="w-4 h-3.5 rounded-xs bg-slate-600"></span>
+                                <span class="w-4 h-3.5 rounded-xs bg-brand-500"></span>
+                                <span class="w-4 h-3.5 rounded-xs bg-brand-500"></span>
+                                <span class="w-4 h-3.5 rounded-xs bg-rose-500/70"></span>
+                                <span class="w-4 h-3.5 rounded-xs bg-slate-600"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-2.5">
+                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                The Spoiler House Cinema
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Developed a movie ticket booking web application featuring movie showtimes, interactive seat selection layouts, and clean booking confirmation flows.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Responsive</span>
+                            </div>
+
+                            <button onclick="openProjectModal('cinema')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <span>View Details &amp; UI Preview</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Campus Event Posters & Promo Media -->
+                <article data-category="media" class="project-card blue-glow-card group bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Visual Banner Preview -->
+                    <div class="h-48 bg-gradient-to-br from-teal-50 via-cyan-50 to-brand-50 dark:from-teal-950/60 dark:via-slate-900 dark:to-brand-950/50 p-5 flex flex-col justify-between relative overflow-hidden border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-slate-800/90 text-teal-700 dark:text-teal-300 shadow-xs">
+                Design &amp; Media
+              </span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">2025 – Present</span>
+                        </div>
+                        <!-- Mini Poster & Video Graphic Illustration -->
+                        <div class="my-auto mx-auto flex items-center justify-center gap-3 group-hover:scale-105 transition-transform">
+                            <div class="w-20 h-24 rounded-xl bg-white dark:bg-slate-800 p-2.5 shadow-md border border-teal-200/60 dark:border-slate-700 flex flex-col justify-between -rotate-3">
+                                <div class="w-full h-10 rounded-lg bg-gradient-to-tr from-teal-500 to-brand-500"></div>
+                                <div class="space-y-1">
+                                    <div class="h-1.5 w-4/5 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                    <div class="h-1.5 w-3/5 bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="w-24 h-20 rounded-xl bg-slate-900 p-2.5 shadow-md border border-slate-700 flex flex-col justify-center items-center rotate-3 text-white">
+                                <div class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-400 flex items-center justify-center mb-1">
+                                    <i data-lucide="play" class="w-3.5 h-3.5 text-teal-300 fill-teal-300"></i>
+                                </div>
+                                <span class="text-[9px] text-slate-300 font-medium">Campus Promo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-2.5">
+                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                University Posters &amp; Promo Videos
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Designed promotional posters for university activities and events, and recorded/edited campus life videos to promote university programs at KIT.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Canva</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CapCut</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Visual Design</span>
+                            </div>
+
+                            <button onclick="openProjectModal('media')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <span>View Highlights</span>
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Dual Timeline Section -->
+    <section class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
+
+                <!-- Column 1: Activities & Experience -->
+                <div id="experience" class="scroll-mt-24">
+                    <div class="mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Leadership &amp; Roles</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 flex items-center gap-2.5">
+                            <i data-lucide="briefcase" class="w-6 h-6 text-brand-600 dark:text-brand-400"></i>
+                            <span>Activities &amp; Experience</span>
+                        </h2>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800 space-y-8">
+                        <!-- Experience Item 1 -->
+                        <div class="relative">
+                            <span class="timeline-dot-active absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                        Event Nexus Club — Organizer
+                                    </h3>
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                    2025 – Present
+                  </span>
+                                </div>
+                                <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                                    <li>Participated in end-to-end event planning and team coordination.</li>
+                                    <li>Supported attendee registration, seating arrangements, and on-site logistics setup.</li>
+                                    <li>Collaborated closely with peers to deliver a smooth, welcoming experience for all participants.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience Item 2 -->
+                        <div class="relative">
+                            <span class="timeline-dot-active absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-500 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                        University Volunteer &amp; Event MC
+                                    </h3>
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                    2025 – Present
+                  </span>
+                                </div>
+                                <p class="text-xs font-semibold text-brand-600 dark:text-brand-400">Kirirom Institute of Technology (KIT)</p>
+                                <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                                    <li>Served as Master of Ceremonies (MC) for the <strong>India–Cambodia Cultural Exchange</strong> event at KIT.</li>
+                                    <li>Recorded and edited promotional videos highlighting university programs, activities, and campus life.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience Item 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                        Web Developer (Academic Projects)
+                                    </h3>
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    2025 – 2026
+                  </span>
+                                </div>
+                                <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                                    <li>Built <strong>Lumière Perfume</strong> (perfume shopping website) and <strong>The Spoiler House Cinema</strong> (movie booking website).</li>
+                                    <li>Designed promotional posters for university activities and events.</li>
+                                    <li>Strengthened technical problem-solving and attention to UI/UX detail.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Education -->
+                <div id="education" class="scroll-mt-24">
+                    <div class="mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Academic Background</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 flex items-center gap-2.5">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-teal-600 dark:text-teal-400"></i>
+                            <span>Education</span>
+                        </h2>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800 space-y-8">
+                        <!-- Education Item 1 -->
+                        <div class="relative">
+                            <span class="timeline-dot-active absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300">
+                    2026 – Present
+                  </span>
+                                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Year 2 Student</span>
+                                </div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    Institute of Science and Technology Advanced Development (ISTAD)
+                                </h3>
+                                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                                    Bachelor of Information Technology (IT)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Education Item 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-500 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    2025 – 2026
+                  </span>
+                                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Year 1 Completed</span>
+                                </div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    Kirirom Institute of Technology (KIT)
+                                </h3>
+                                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                                    Bachelor of Software Engineering
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Education Item 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    2019 – 2025
+                  </span>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/80">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    Grade A in BacII
+                  </span>
+                                </div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    Hun Sen Som Pov Poun High School
+                                </h3>
+                                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                                    General Education &bull; National High School Diploma (Grade A Achievement)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Languages Section -->
+    <section id="skills" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Capabilities</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    Technical Skills, Tools &amp; Languages
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Categorized Skills (Left 7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Category 1: Programming & Web -->
+                    <div class="skill-card blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Programming &amp; Web Development</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 border border-orange-200/60 dark:border-orange-800/50">HTML5</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/50">CSS3</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/50">JavaScript</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200/60 dark:border-red-800/50">Java</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">Python</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Developer & Productivity Tools -->
+                    <div class="skill-card blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400">
+                                <i data-lucide="wrench" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Developer &amp; Productivity Tools</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-transparent">Git / GitHub</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-transparent">VS Code</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-transparent">Microsoft Office</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-transparent">Google Workspace</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: AI & Creative Media -->
+                    <div class="skill-card blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">AI &amp; Creative Media Tools</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/50">ChatGPT</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">Gemini</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/50">Claude</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 border border-cyan-200/60 dark:border-cyan-800/50">Canva</span>
+                            <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/50">CapCut</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages Proficiency Card (Right 5 cols) -->
+                <div class="lg:col-span-5">
+                    <div class="skill-card blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xs h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-6">
+                                <div class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
+                                    <i data-lucide="languages" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Languages</h3>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- Khmer -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="font-semibold text-slate-900 dark:text-white">Khmer</span>
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Native</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-brand-600 to-teal-500 rounded-full" data-width="100%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- English -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="font-semibold text-slate-900 dark:text-white">English</span>
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">Intermediate</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-brand-600 to-indigo-400 rounded-full" data-width="72%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Chinese -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="font-semibold text-slate-900 dark:text-white">Chinese</span>
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Beginner</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-amber-500 to-orange-400 rounded-full" data-width="32%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Japanese -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="font-semibold text-slate-900 dark:text-white">Japanese</span>
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Beginner</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-rose-500 to-pink-400 rounded-full" data-width="32%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                            <span>Experienced in multicultural environments including international campus events.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Endorsements</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    Academic &amp; Professional References
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Reference 1 -->
+                <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-display font-bold text-base flex items-center justify-center shrink-0">
+                            LF
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Mr. Leo Fernandez</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Professor at Kirirom Institute of Technology</p>
+                            <a href="mailto:leo.fernandez@kit.edu.kh" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline pt-1">
+                                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                <span>leo.fernandez@kit.edu.kh</span>
+                            </a>
+                        </div>
+                    </div>
+                    <button onclick="copyText('leo.fernandez@kit.edu.kh', 'Reference email copied!')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Email</span>
+          </button>
+                </div>
+
+                <!-- Reference 2 -->
+                <div class="blue-glow-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 font-display font-bold text-base flex items-center justify-center shrink-0">
+                            MM
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Mai Mom</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Website Development &amp; UX/UI Design Trainer at Sister of Code</p>
+                            <a href="mailto:mai.mom@outlook.com" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline pt-1">
+                                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                <span>mai.mom@outlook.com</span>
+                            </a>
+                        </div>
+                    </div>
+                    <button onclick="copyText('mai.mom@outlook.com', 'Reference email copied!')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Email</span>
+          </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Info Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Get In Touch</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+                            Let’s Connect &amp; Collaborate
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                            Looking for an enthusiastic software engineering student for an internship, junior web project, or collaborative initiative? Feel free to reach out directly!
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Phone Card -->
+                        <div class="blue-glow-card p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Phone / Telegram</div>
+                                    <a href="tel:+855967822731" class="font-semibold text-sm sm:text-base hover:text-brand-300 transition">+855 967822731</a>
+                                </div>
+                            </div>
+                            <button onclick="copyText('+855 967822731', 'Phone number copied to clipboard!')" class="p-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 transition" title="Copy Phone">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+                        </div>
+
+                        <!-- Email Card -->
+                        <div class="blue-glow-card p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <div class="text-xs text-slate-400">Email Address</div>
+                                    <a href="mailto:maidanet222@gmail.com" class="font-semibold text-sm sm:text-base hover:text-teal-300 transition truncate block">maidanet222@gmail.com</a>
+                                </div>
+                            </div>
+                            <button onclick="copyText('maidanet222@gmail.com', 'Email address copied to clipboard!')" class="p-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 transition shrink-0" title="Copy Email">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div class="blue-glow-card p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Location</div>
+                                <div class="font-semibold text-sm sm:text-base">Choum Chao, Phnom Penh, Cambodia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form Right -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="blue-glow-card bg-slate-800/60 border border-slate-700/80 rounded-3xl p-6 sm:p-8 space-y-5">
+                        <h3 class="font-display font-bold text-xl">Send a Direct Message</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="sender-name" class="text-xs font-semibold text-slate-300">Your Name</label>
+                                <input id="sender-name" type="text" required placeholder="e.g. Sokha Chan" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="sender-email" class="text-xs font-semibold text-slate-300">Your Email</label>
+                                <input id="sender-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="sender-subject" class="text-xs font-semibold text-slate-300">Subject</label>
+                            <input id="sender-subject" type="text" required placeholder="Internship Opportunity / Web Project Inquiry" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+                            />
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="sender-message" class="text-xs font-semibold text-slate-300">Message</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Hello Mai Danet, I would love to connect regarding..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-brand-600/30 transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800/80 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-white">Mai Danet</span>
+                <span>&bull;</span>
+                <span>Student | Software Engineer</span>
+            </div>
+            <div>
+                &copy; <span id="current-year"></span> Mai Danet. Built with passion in Phnom Penh, Cambodia.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details & Interactive UI Preview Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <span id="modal-project-badge" class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Project Preview</span>
+                    <h3 id="modal-project-title" class="font-display font-bold text-xl text-slate-900 dark:text-white">Project Title</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+            </div>
+
+            <div id="modal-project-body" class="p-6 space-y-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Resume Summary Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            <!-- Modal Header -->
+            <div class="no-print sticky top-0 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Curriculum Vitae Summary</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save PDF</span>
+          </button>
+                    <button onclick="closeResumeModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+                </div>
+            </div>
+
+            <!-- Printable Resume Content -->
+            <div id="resume-printable" class="p-6 sm:p-10 space-y-6 text-slate-800 dark:text-slate-200">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white">MAI DANET</h1>
+                        <p class="text-brand-600 dark:text-brand-400 font-semibold text-base">Student | Software Engineer</p>
+                    </div>
+                    <div class="text-xs sm:text-sm space-y-1 text-slate-600 dark:text-slate-300 sm:text-right">
+                        <div>+855 967822731</div>
+                        <div>maidanet222@gmail.com</div>
+                        <div>Choum Chao, Phnom Penh, Cambodia</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1.5">About Me</h4>
+                    <p class="text-sm leading-relaxed">
+                        Motivated and responsible university student seeking an opportunity to gain work experience and develop new skills. Strong problem-solving, teamwork, and communication skills, along with responsibility and time management. Willing to learn, adapt to new
+                        environments, and contribute positively while balancing studies and work responsibilities.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Education</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li>
+                                <div class="font-bold text-slate-900 dark:text-white">Institute of Science and Technology Advanced Development (ISTAD)</div>
+                                <div class="text-xs text-slate-500">Bachelor of IT | Year 2 (2026 – Present)</div>
+                            </li>
+                            <li>
+                                <div class="font-bold text-slate-900 dark:text-white">Kirirom Institute of Technology (KIT)</div>
+                                <div class="text-xs text-slate-500">Bachelor of Software Engineering | Year 1 (2025 – 2026)</div>
+                            </li>
+                            <li>
+                                <div class="font-bold text-slate-900 dark:text-white">Hun Sen Som Pov Poun High School</div>
+                                <div class="text-xs text-slate-500">General Education (2019 – 2025) &bull; Achievement: Grade A in BacII</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Skills &amp; Languages</h4>
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <p><strong>Programming:</strong> HTML, CSS, JavaScript, Java, Python</p>
+                            <p><strong>Tools:</strong> Git/GitHub, VS Code, Microsoft Office, Google Workspace, Canva, CapCut, ChatGPT, Gemini, Claude</p>
+                            <p><strong>Languages:</strong> Khmer (Native), English (Intermediate), Chinese (Beginner), Japanese (Beginner)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Activities &amp; Experience</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <strong>Web Developer (2025–2026):</strong> Built <em>Lumière Perfume</em> (perfume shopping website) and <em>The Spoiler House Cinema</em> (movie booking website); designed university event posters.
+                        </li>
+                        <li>
+                            <strong>Event Nexus Club — Organizer (2025–Present):</strong> Event planning, coordination, registration, seating arrangement, and on-site setup.
+                        </li>
+                        <li>
+                            <strong>University Volunteer (2025–Present):</strong> Event MC at KIT (India–Cambodia Cultural Exchange) and promotional video creator for campus programs.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">References</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <div class="font-bold">Mr. Leo Fernandez</div>
+                            <div>Professor at Kirirom Institute of Technology</div>
+                            <div class="text-brand-600 dark:text-brand-400">leo.fernandez@kit.edu.kh</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <div class="font-bold">Mai Mom</div>
+                            <div>Website Development &amp; UX/UI Design Trainer at Sister of Code</div>
+                            <div class="text-brand-600 dark:text-brand-400">mai.mom@outlook.com</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
