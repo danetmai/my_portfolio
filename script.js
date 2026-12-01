@@ -2,7 +2,10 @@
 lucide.createIcons();
 
 // Set current year in footer
-document.getElementById('current-year').textContent = new Date().getFullYear();
+const currentYearEl = document.getElementById('current-year');
+if (currentYearEl) {
+    currentYearEl.textContent = new Date().getFullYear();
+}
 
 // Theme Toggle (Light / Dark Mode)
 const themeToggleBtn = document.getElementById('theme-toggle');
@@ -17,46 +20,53 @@ if (
     htmlEl.classList.remove('dark');
 }
 
-themeToggleBtn.addEventListener('click', () => {
-    htmlEl.classList.toggle('dark');
-    localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-});
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+}
 
 // Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 
-mobileMenuBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-});
-
-document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
     });
-});
 
-// Optional Portrait Photo Upload Preview
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    });
+}
+
+// Optional Portrait Photo Upload Preview (safe check if input exists)
 const portraitInput = document.getElementById('portrait-upload');
 const avatarFallback = document.getElementById('avatar-fallback');
 const avatarPreviewImg = document.getElementById('avatar-preview-img');
 
-portraitInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        avatarPreviewImg.src = event.target.result;
-        avatarPreviewImg.classList.remove('hidden');
-        avatarFallback.classList.add('hidden');
-        showToast('Portrait photo updated!');
-    };
-    reader.readAsDataURL(file);
-});
+if (portraitInput && avatarFallback && avatarPreviewImg) {
+    portraitInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            avatarPreviewImg.src = event.target.result;
+            avatarPreviewImg.classList.remove('hidden');
+            avatarFallback.classList.add('hidden');
+            showToast('Portrait photo updated!');
+        };
+        reader.readAsDataURL(file);
+    });
+}
 
 // Toast Notification Helper
 function showToast(message) {
     const container = document.getElementById('toast-container');
+    if (!container) return;
     const toast = document.createElement('div');
     toast.className =
         'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 dark:border-slate-200 transition-all duration-300';
@@ -105,13 +115,13 @@ function filterProjects(category) {
     cards.forEach((card) => {
         if (category === 'all' || card.dataset.category === category) {
             card.classList.remove('hidden');
+            card.classList.add('is-visible');
         } else {
             card.classList.add('hidden');
         }
     });
 }
 
-// Interactive Project Details Modal Data & Logic
 // Interactive Project Details Modal Data & Logic
 const projectDetails = {
     lumiere: {
@@ -213,92 +223,126 @@ function openProjectModal(key) {
     </div>
   `;
 
-  const modal = document.getElementById('project-modal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+    const modal = document.getElementById('project-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
 }
 
 function closeProjectModal() {
-  const modal = document.getElementById('project-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+    const modal = document.getElementById('project-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
 }
 
 // Resume Modal Controls
 function openResumeModal() {
-  const modal = document.getElementById('resume-modal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+    const modal = document.getElementById('resume-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
 }
 
 function closeResumeModal() {
-  const modal = document.getElementById('resume-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+    const modal = document.getElementById('resume-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
 }
 
 // Close modals when clicking backdrop
-document.getElementById('project-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'project-modal') closeProjectModal();
-});
-document.getElementById('resume-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'resume-modal') closeResumeModal();
-});
+const projectModalEl = document.getElementById('project-modal');
+if (projectModalEl) {
+    projectModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+    });
+}
+
+const resumeModalEl = document.getElementById('resume-modal');
+if (resumeModalEl) {
+    resumeModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'resume-modal') closeResumeModal();
+    });
+}
 
 // 1. Top Scroll Progress Indicator
 const scrollProgress = document.getElementById('scroll-progress');
 window.addEventListener(
-  'scroll',
-  () => {
-    if (!scrollProgress) return;
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    scrollProgress.style.width = `${progress}%`;
-  },
-  { passive: true }
+    'scroll',
+    () => {
+        if (!scrollProgress) return;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgress.style.width = `${progress}%`;
+    },
+    { passive: true }
 );
 
-// 2. Smooth Scroll Reveal Observer
-const revealTargets = document.querySelectorAll('section:not(:first-of-type) > div, .project-card, .skill-card');
-revealTargets.forEach((el) => el.classList.add('reveal-on-scroll'));
+// 2. Smooth Scroll Reveal Across Portfolio
+const revealTargets = document.querySelectorAll(
+    'section:not(:first-of-type) > div, ' +
+    '.blue-glow-card, ' +
+    '.project-card, ' +
+    '.skill-card, ' +
+    '#experience .relative.pl-6 > div, ' +
+    '#education .relative.pl-6 > div'
+);
+
+revealTargets.forEach((el) => {
+    el.classList.add('reveal-on-scroll');
+    if (el.parentElement) {
+        const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+        if (siblingIndex > 0 && siblingIndex < 6) {
+            el.style.transitionDelay = `${siblingIndex * 80}ms`;
+        }
+    }
+});
 
 const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.08 }
 );
 
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// 3. Interactive Light-Blue Spotlight Across Portfolio Cards
+// 3. Interactive Light-Blue Spotlight (Hover + Click/Tap)
 document.querySelectorAll('.blue-glow-card').forEach((card) => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  });
+    const updateSpotlight = (clientX, clientY) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${clientY - rect.top}px`);
+    };
+
+    card.addEventListener('mousemove', (e) => {
+        updateSpotlight(e.clientX, e.clientY);
+    });
+
+    card.addEventListener('pointerdown', (e) => {
+        updateSpotlight(e.clientX, e.clientY);
+    });
 });
 
 // 4. Animate Language Bars on Scroll
 const langBars = document.querySelectorAll('.lang-bar-fill');
 const langObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const bar = entry.target;
-        bar.style.width = bar.dataset.width;
-        langObserver.unobserve(bar);
-      }
-    });
-  },
-  { threshold: 0.4 }
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                bar.style.width = bar.dataset.width;
+                langObserver.unobserve(bar);
+            }
+        });
+    },
+    { threshold: 0.25 }
 );
 
 langBars.forEach((bar) => langObserver.observe(bar));

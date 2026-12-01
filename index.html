@@ -136,9 +136,6 @@
                         <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                             Danet
                         </h1>
-                        <h2 class="text-xl sm:text-2xl font-semibold text-shimmer-blue">
-                            Web Developer
-                        </h2>
                     </div>
 
                     <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -192,12 +189,6 @@
                                     <span class="text-[11px] uppercase tracking-widest text-slate-400 mt-1">Mai Danet</span>
                                 </div>
                                 <img id="avatar-preview-img" src="profile.jpg" alt="Mai Danet Portrait" class="w-full h-full object-cover rounded-xl" />
-
-                                <!-- Subtle Photo Upload Trigger -->
-                                <label for="portrait-upload" title="Upload Portrait Photo" class="absolute bottom-2.5 right-2.5 p-2 rounded-xl bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 shadow-md cursor-pointer hover:scale-105 transition opacity-90 hover:opacity-100">
-                  <i data-lucide="camera" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
-                  <input id="portrait-upload" type="file" accept="image/*" class="hidden" />
-                </label>
                             </div>
 
                             <div class="text-center mt-5 space-y-1">
@@ -233,8 +224,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="lg:col-span-5 space-y-4">
                     <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">About Me</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-                        I am an IT student and aspiring Web Developer with an interest in building user-friendly web applications.
+                    <h2 class="font-['Inter'] text-3xl sm:text-4xl font-semibold text-slate-700 dark:text-slate-200 leading-tight">
+                        I am an IT student who enjoys creating websites and learning new technologies.
                     </h2>
 
                 </div>
@@ -687,48 +678,56 @@
                                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Languages</h3>
                             </div>
 
-                            <div class="space-y-6">
+                            <div class="space-y-5">
                                 <!-- Khmer -->
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="font-semibold text-slate-900 dark:text-white">Khmer</span>
-                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Native</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Khmer</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    Native
+                  </span>
                                     </div>
-                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-brand-600 to-teal-500 rounded-full" data-width="100%"></div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-blue-500 to-teal-400" style="width: 100%;"></div>
                                     </div>
                                 </div>
 
                                 <!-- English -->
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="font-semibold text-slate-900 dark:text-white">English</span>
-                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">Intermediate</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium text-slate-800 dark:text-slate-200">English</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-100 text-indigo-600">
+                    Intermediate
+                  </span>
                                     </div>
-                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-brand-600 to-indigo-400 rounded-full" data-width="72%"></div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-400" style="width: 72%;"></div>
                                     </div>
                                 </div>
 
                                 <!-- Chinese -->
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="font-semibold text-slate-900 dark:text-white">Chinese</span>
-                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Beginner</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Chinese</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700/70">
+                    Beginner
+                  </span>
                                     </div>
-                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full" data-width="32%"></div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400" style="width: 32%;"></div>
                                     </div>
                                 </div>
 
                                 <!-- Japanese -->
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="font-semibold text-slate-900 dark:text-white">Japanese</span>
-                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Beginner</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Japanese</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700/70">
+                    Beginner
+                  </span>
                                     </div>
-                                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                        <div class="lang-bar-fill h-full bg-gradient-to-r from-indigo-500 to-purple-400 rounded-full" data-width="32%"></div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-400" style="width: 32%;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -805,7 +804,7 @@
                     Let’s Connect &amp; Collaborate
                 </h2>
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Looking for an software engineering student for an internship or junior web project? Feel free to reach out directly!
+                    Looking for a software engineering student for an internship or junior web project? Feel free to reach out directly!
                 </p>
             </div>
 
