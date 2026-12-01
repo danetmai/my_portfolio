@@ -358,6 +358,21 @@ header nav a:hover::after {
         overflow: visible !important;
         margin: 0 !important;
         padding: 0 !important;
+        background: #ffffff !important;
+    }
+    /* Force dark, high-contrast black text even when site is in Dark Mode */
+    #resume-printable,
+    #resume-printable h1,
+    #resume-printable p,
+    #resume-printable li,
+    #resume-printable div,
+    #resume-printable strong {
+        color: #111827 !important;
+    }
+    /* Keep section headers and title accent readable in dark indigo/blue */
+    #resume-printable h4,
+    #resume-printable p.text-brand-600 {
+        color: #3730a3 !important;
     }
     #resume-modal button,
     #resume-modal .no-print {
