@@ -3,291 +3,372 @@
    ========================================================= */
 
 :root {
-  --accent-sky: #38bdf8;
-  --accent-blue: #60a5fa;
-  --accent-indigo: #6366f1;
-  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+    --accent-sky: #38bdf8;
+    --accent-blue: #60a5fa;
+    --accent-indigo: #6366f1;
+    --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+
 /* 1. Preserved Subtle Dot-Grid + Soft Floating Ambient Background */
+
 .bg-grid-pattern {
-  position: relative;
-  background-size: 32px 32px;
-  background-image: radial-gradient(circle, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
-  animation: grid-drift 28s linear infinite;
+    position: relative;
+    background-size: 32px 32px;
+    background-image: radial-gradient(circle, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+    animation: grid-drift 28s linear infinite;
 }
 
 .dark .bg-grid-pattern {
-  background-image: radial-gradient(circle, rgba(96, 165, 250, 0.18) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(96, 165, 250, 0.18) 1px, transparent 1px);
 }
 
 @keyframes grid-drift {
-  0% {
-    background-position: 0px 0px;
-  }
-  100% {
-    background-position: 64px 64px;
-  }
+    0% {
+        background-position: 0px 0px;
+    }
+    100% {
+        background-position: 64px 64px;
+    }
 }
 
+
 /* Soft floating motion for ambient background glows */
+
 @keyframes float-slow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(18px, -22px, 0) scale(1.06);
-  }
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(18px, -22px, 0) scale(1.06);
+    }
 }
 
 @keyframes float-slow-reverse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-20px, 18px, 0) scale(1.05);
-  }
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-20px, 18px, 0) scale(1.05);
+    }
 }
 
 .animate-float-slow {
-  animation: float-slow 14s ease-in-out infinite;
+    animation: float-slow 14s ease-in-out infinite;
 }
 
 .animate-float-reverse {
-  animation: float-slow-reverse 17s ease-in-out infinite;
+    animation: float-slow-reverse 17s ease-in-out infinite;
 }
+
 
 /* 2. Top Scroll Progress Indicator */
+
 #scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
-  z-index: 60;
-  background: linear-gradient(90deg, var(--accent-sky), var(--accent-blue), var(--accent-indigo));
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
-  transition: width 0.12s ease-out;
-  pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 60;
+    background: linear-gradient(90deg, var(--accent-sky), var(--accent-blue), var(--accent-indigo));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+    transition: width 0.12s ease-out;
+    pointer-events: none;
 }
 
+
 /* 3. Animated Typography & Shimmer Accents */
+
 .text-shimmer-blue {
-  background: linear-gradient(110deg, #2563eb 0%, #38bdf8 35%, #818cf8 65%, #2563eb 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer-flow 6s ease-in-out infinite;
+    background: linear-gradient(110deg, #2563eb 0%, #38bdf8 35%, #818cf8 65%, #2563eb 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-flow 6s ease-in-out infinite;
 }
 
 .dark .text-shimmer-blue {
-  background: linear-gradient(110deg, #7dd3fc 0%, #38bdf8 35%, #a5b4fc 65%, #7dd3fc 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+    background: linear-gradient(110deg, #7dd3fc 0%, #38bdf8 35%, #a5b4fc 65%, #7dd3fc 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 @keyframes shimmer-flow {
-  0%, 100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
+    0%,
+    100% {
+        background-position: 0% center;
+    }
+    50% {
+        background-position: 100% center;
+    }
 }
+
 
 /* 4. Staggered Hero Entrance & Floating Profile Card */
+
 @keyframes fade-up-enter {
-  from {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-stagger>* {
     opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    animation: fade-up-enter 0.8s var(--ease-elegant) forwards;
 }
 
-.hero-stagger > * {
-  opacity: 0;
-  animation: fade-up-enter 0.8s var(--ease-elegant) forwards;
+.hero-stagger>*:nth-child(1) {
+    animation-delay: 0.08s;
 }
 
-.hero-stagger > *:nth-child(1) { animation-delay: 0.08s; }
-.hero-stagger > *:nth-child(2) { animation-delay: 0.2s; }
-.hero-stagger > *:nth-child(3) { animation-delay: 0.32s; }
-.hero-stagger > *:nth-child(4) { animation-delay: 0.44s; }
-.hero-stagger > *:nth-child(5) { animation-delay: 0.56s; }
+.hero-stagger>*:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.hero-stagger>*:nth-child(3) {
+    animation-delay: 0.32s;
+}
+
+.hero-stagger>*:nth-child(4) {
+    animation-delay: 0.44s;
+}
+
+.hero-stagger>*:nth-child(5) {
+    animation-delay: 0.56s;
+}
 
 @keyframes card-levitate {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 .hero-card-float {
-  animation: card-levitate 5.5s ease-in-out infinite;
+    animation: card-levitate 5.5s ease-in-out infinite;
 }
 
 .hero-card-float:hover {
-  animation-play-state: paused;
+    animation-play-state: paused;
 }
 
+
 /* 5. Smooth Scroll Reveal for Sections & Cards */
+
 .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s var(--ease-elegant), transform 0.75s var(--ease-elegant);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.75s var(--ease-elegant), transform 0.75s var(--ease-elegant);
 }
 
 .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
+
 /* 6. Interactive Light-Blue Spotlight Cards Across Portfolio */
+
 .blue-glow-card,
 .project-card,
 .skill-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.35s var(--ease-elegant), box-shadow 0.35s var(--ease-elegant), border-color 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease-elegant), box-shadow 0.35s var(--ease-elegant), border-color 0.35s ease;
 }
 
 .blue-glow-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(440px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(56, 189, 248, 0.14), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 1;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(440px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(56, 189, 248, 0.14), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .dark .blue-glow-card::before {
-  background: radial-gradient(440px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(56, 189, 248, 0.18), transparent 65%);
+    background: radial-gradient(440px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(56, 189, 248, 0.18), transparent 65%);
 }
 
 .blue-glow-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 18px 36px -14px rgba(56, 189, 248, 0.24);
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 18px 36px -14px rgba(56, 189, 248, 0.24);
 }
 
 .project-card.blue-glow-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 38px -15px rgba(56, 189, 248, 0.26);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 38px -15px rgba(56, 189, 248, 0.26);
 }
 
 .blue-glow-card:hover::before {
-  opacity: 1;
+    opacity: 1;
 }
 
 .skill-card span {
-  transition: transform 0.25s var(--ease-elegant), box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s var(--ease-elegant), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .skill-card span:hover {
-  transform: translateY(-2px) scale(1.03);
-  border-color: rgba(56, 189, 248, 0.6);
-  box-shadow: 0 6px 14px -4px rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px) scale(1.03);
+    border-color: rgba(56, 189, 248, 0.6);
+    box-shadow: 0 6px 14px -4px rgba(56, 189, 248, 0.25);
 }
+
 
 /* Animated Language Progress Bars */
+
 .lang-bar-fill {
-  width: 0%;
-  transition: width 1.2s var(--ease-elegant);
+    width: 0%;
+    transition: width 1.2s var(--ease-elegant);
 }
 
+
 /* Pulsing Timeline Dots for Active Roles */
+
 @keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
-  }
+    0% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(56, 189, 248, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+    }
 }
 
 .timeline-dot-active {
-  animation: pulse-ring 2.4s infinite;
+    animation: pulse-ring 2.4s infinite;
 }
 
+
 /* Subtle Light Blue Focus & Navigation Underline */
+
 header nav a {
-  position: relative;
+    position: relative;
 }
 
 header nav a::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 4px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-sky), var(--accent-indigo));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s var(--ease-elegant);
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-sky), var(--accent-indigo));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-elegant);
 }
 
 header nav a:hover::after {
-  transform: scaleX(1);
+    transform: scaleX(1);
 }
+
 
 /* Accessibility: Respect Reduced Motion Preferences */
-@media (prefers-reduced-motion: reduce) {
-  .bg-grid-pattern,
-  .animate-float-slow,
-  .animate-float-reverse,
-  .text-shimmer-blue,
-  .hero-card-float,
-  .timeline-dot-active {
-    animation: none !important;
-  }
 
-  .hero-stagger > *,
-  .reveal-on-scroll {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    transition: none !important;
-  }
+@media (prefers-reduced-motion: reduce) {
+    .bg-grid-pattern,
+    .animate-float-slow,
+    .animate-float-reverse,
+    .text-shimmer-blue,
+    .hero-card-float,
+    .timeline-dot-active {
+        animation: none !important;
+    }
+    .hero-stagger>*,
+    .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
+
 /* Print styles for Resume Modal */
+
 @media print {
-  body * {
-    visibility: hidden;
-  }
+    body * {
+        visibility: hidden;
+    }
+    #resume-printable,
+    #resume-printable * {
+        visibility: visible;
+    }
+    #resume-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
 
-  #resume-printable,
-  #resume-printable * {
-    visibility: visible;
-  }
 
-  #resume-printable {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: white !important;
-    color: black !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
+/* Print only the Resume Modal on a single clean page */
 
-  .no-print {
-    display: none !important;
-  }
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    /* Hide everything on the page by default */
+    body * {
+        visibility: hidden;
+    }
+    /* Show only the resume modal and its contents */
+    #resumeModal,
+    #resumeModal * {
+        visibility: visible;
+    }
+    /* Position the resume cleanly at the top-left of Page 1 */
+    #resumeModal {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+    /* Remove modal shadows/scrollbars so it fits on 1 page */
+    #resumeModal>div {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+    }
+    /* Hide the top modal toolbar (Print / Close buttons) on the printed PDF */
+    #resumeModal .no-print,
+    #resumeModal button {
+        display: none !important;
+    }
 }
